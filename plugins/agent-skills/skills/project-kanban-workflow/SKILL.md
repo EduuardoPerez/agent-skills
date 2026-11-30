@@ -31,6 +31,12 @@ configured document is missing or inaccessible, say so and continue from
 available evidence. Do not expose private document paths or contents in public
 Project text.
 
+When a plan depends on local results, use the configured private index to find
+and inspect the artifact directly: version, manifest, coverage, fields, and
+representative cases. Distinguish verified facts from inherited summaries and
+state checks still outstanding. If unavailable, use existing evidence and
+state the limit. Keep private details out of public Project text.
+
 ## Find and shape work
 
 - Read the relevant Project items and repository issues. Fetch only a known
