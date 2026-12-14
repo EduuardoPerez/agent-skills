@@ -104,7 +104,12 @@ exit 1"""
 def stage(paths, plugin, codex):
     previous = json.loads(paths.manifest.read_text()) if paths.manifest.exists() else {}
     config = paths.config.read_text() if paths.config.exists() else ""
-    updated, saved = edit_config(config)
+    if previous:
+        # The first install owns the defaults. Later edits belong to the user.
+        tomllib.loads(config)
+        updated, saved = config, previous["original"]
+    else:
+        updated, saved = edit_config(config)
     hooks = edit_hooks(paths)
     skill = plugin / "skills/choose-codex-model"
     if json.loads((plugin / "plugin.json").read_text())["version"] != VERSION:
@@ -149,7 +154,7 @@ def stage(paths, plugin, codex):
         "python": python,
         "codex": str(codex),
         "skill": digest(skill / "SKILL.md"),
-        "original": saved | previous.get("original", {}),
+        "original": saved,
         "files": {k: hashlib.sha256(v).hexdigest() for k, v in files.items()},
         "launcher": hashlib.sha256(launcher).hexdigest(),
         "agent": hashlib.sha256(agent).hexdigest(),

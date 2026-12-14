@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import re
 import shutil
 import sqlite3
 import subprocess
@@ -52,6 +53,25 @@ def signature(data):
     return policy.signature(models) if policy.capabilities(models) else None
 
 
+def automatic_review(paths, data, now):
+    # A socket timeout cannot bound DNS, redirects or a slow trickle of bytes.
+    # Isolate the entire check so a failure never discards the hook context.
+    script = Path(__file__).resolve().parents[1] / "codex_model_advisor.py"
+    try:
+        result = subprocess.run(
+            [sys.executable, "-I", "-B", str(script), "check-updates", "--automatic"],
+            input=json.dumps({"catalog": signature(data), "now": now}),
+            env=os.environ | {"HOME": str(paths.home)},
+            text=True,
+            capture_output=True,
+            timeout=10,
+            check=True,
+        )
+        return json.loads(result.stdout)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return {"pending": {}, "failed": ["review"]}
+
+
 def hook(paths, event, now):
     name = event["hook_event_name"]
     cwd = Path(event.get("cwd") or Path.cwd())
@@ -80,10 +100,25 @@ def hook(paths, event, now):
             prefs = policy.preferences(cwd)
         except (OSError, ValueError):
             warnings.append("Invalid advisor profile. Using defaults.")
-    with storage.database(paths.db) as db:
-        result = turns.handle(db, event, data, now, prefs)
+    try:
+        with storage.database(paths.db) as db:
+            result = turns.handle(db, event, data, now, prefs)
+    except (OSError, sqlite3.Error):
+        result = {
+            "systemMessage": "🟡 Advisor storage unavailable. Run codex-model-advisor doctor."
+        }
+        if active:
+            report = turns.advice(
+                data, event.get("permission_mode") == "plan", now, prefs
+            )
+            result["hookSpecificOutput"] = {
+                "hookEventName": name,
+                "additionalContext": "Use $choose-codex-model. Recording is unavailable. Give advice only. "
+                + json.dumps(report, separators=(",", ":")),
+            }
+        return result
     if "hookSpecificOutput" in result:
-        report = updates.check(paths.db, signature(data), now)
+        report = automatic_review(paths, data, now)
         if report and report["pending"]:
             result["hookSpecificOutput"]["additionalContext"] += (
                 " Pending source review. Read the skill review guidance. "
@@ -111,10 +146,12 @@ def arguments():
         "status",
         "inspect",
         "history",
-        "check-updates",
         "test-notification",
     ):
         commands.add_parser(name)
+    commands.add_parser("check-updates").add_argument(
+        "--automatic", action="store_true", help=argparse.SUPPRESS
+    )
     for name in ("record", "skip"):
         command = commands.add_parser(name)
         command.add_argument("turn")
@@ -155,6 +192,12 @@ def run(args, paths, now):
             read(paths, Path.cwd()), False, now, policy.preferences(Path.cwd())
         )
     if command == "check-updates":
+        if args.automatic:
+            request = json.load(sys.stdin)
+            catalog = request["catalog"]
+            if catalog is not None and not re.fullmatch("[0-9a-f]{64}", catalog):
+                raise ValueError("Invalid catalog signature")
+            return updates.check(paths.db, catalog, int(request["now"])) or {}
         report = updates.check(
             paths.db, signature(read(paths, Path.cwd())), now, force=True
         )

@@ -101,3 +101,20 @@ class UpdateTests(unittest.TestCase):
         page = '<time datetime="2026-10-28">Oct</time><section id="skill-md">policy</section>'
         self.assertEqual(checked(page), checked("banner" + page))
         self.assertNotEqual(checked(page), checked(page.replace("policy", "change")))
+
+    def test_pending_report_contains_a_usable_review_command(self):
+        def changed(ref, previous):
+            return (
+                previous | {"sha256": "d" * 64} if ref["id"] == "router" else previous
+            )
+
+        with (
+            patch.object(updates, "poll", changed),
+            patch.object(updates, "pulls", return_value=[]),
+        ):
+            report = updates.check(self.db, self.signature, self.now, force=True)
+        self.assertIn(
+            "codex-model-advisor review router " + "d" * 64,
+            report["pending"]["router"]["command"],
+        )
+        self.assertIn("covered", report["outcomes"])

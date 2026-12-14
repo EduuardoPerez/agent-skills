@@ -64,7 +64,7 @@ class HealthTests(unittest.TestCase):
         )
         self.assertTrue(health.synthetic())
         self.assertTrue(health.heartbeat_issue(self.paths, 5000))
-        self.paths.state.mkdir(parents=True, exist_ok=True)
+        self.paths.beat.parent.mkdir(parents=True, exist_ok=True)
         self.paths.beat.write_text("4900")
         self.assertFalse(health.heartbeat_issue(self.paths, 5000))
 

@@ -21,7 +21,7 @@ class Layout:
         self.manifest = self.root / "install.json"
         self.state = home / ".local/state" / NAME
         self.db = self.state / "advisor.sqlite3"
-        self.beat = self.state / "heartbeat"
+        self.beat = self.root / "heartbeat"
         self.incidents = self.root / "incidents.json"
         self.bin = home / ".local/bin" / NAME
         self.plist = home / "Library/LaunchAgents" / (LABEL + ".plist")

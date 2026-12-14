@@ -63,6 +63,11 @@ def record(db, token, model, effort, now):
 
 def finish(db, token, event, now):
     if event["hook_event_name"] == "Interrupt":
+        # Discovery may still be running in UserPromptSubmit.
+        db.execute(
+            "INSERT OR IGNORE INTO turns(id,started,state,ended) VALUES(?,?,'interrupted',?)",
+            (token, now, now),
+        )
         db.execute(
             """UPDATE turns SET state='interrupted', ended=?, allowed=NULL
                       WHERE id=? AND ended IS NULL""",
@@ -126,6 +131,8 @@ def handle(db, event, data, now, prefs=policy.DEFAULTS):
         allowed = {
             name: ["low", "medium", "high"] for name in policy.PREFERRED.values()
         }
+        report["manual_choices"] = allowed
+        report["availability"] = "Unknown. First verify in the picker."
     changed = db.execute(
         """INSERT OR IGNORE INTO turns(id,started,state,allowed)
                             VALUES(?,?,?,?)""",

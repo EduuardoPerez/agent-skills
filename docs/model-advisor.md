@@ -50,7 +50,7 @@ Unsupported TOML layouts fail before changes. Avoid concurrent config edits.
 Refresh the marketplace only by explicit request as described in the
 [installation instructions](../README.md#install-in-codex). After a plugin
 update, rerun the installer from the matching version and check `/hooks`.
-Repeated installs reapply the defaults and retain the original restore values.
+Repeated installs preserve subsequent preference edits and the original restore values.
 
 Run `codex-model-advisor uninstall` to unload the LaunchAgent, remove managed
 hooks and unchanged runtime files and restore defaults still matching the

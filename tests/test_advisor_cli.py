@@ -62,3 +62,44 @@ class CommandTests(unittest.TestCase):
                 cli.diagnose(p, 10, supervisor=True)
                 self.assertFalse(health.heartbeat_issue(p, 10))
             self.assertEqual(cli.hook(p, self.event | {"prompt": "ok"}, 11), {})
+
+    def test_failed_or_timed_out_review_never_loses_activation(self):
+        for index, error in enumerate(
+            [subprocess.TimeoutExpired("review", 10), OSError("offline")]
+        ):
+            with (
+                patch.object(cli, "read", return_value=self.data),
+                patch.object(cli.subprocess, "run", side_effect=error),
+                patch.object(
+                    cli.updates, "check", side_effect=OSError("broken registry")
+                ),
+            ):
+                result = cli.hook(self.paths, self.event | {"turn_id": str(index)}, 10)
+            self.assertIn("hookSpecificOutput", result)
+            self.assertIn("systemMessage", result)
+
+    def test_review_subprocess_keeps_the_same_database_without_network_when_not_due(
+        self,
+    ):
+        with patch.object(cli, "read", return_value=self.data):
+            result = cli.hook(self.paths, self.event, 10)
+        self.assertNotIn("systemMessage", result)
+        with storage.database(self.paths.db) as db:
+            self.assertEqual(storage.get(db, "catalog"), cli.signature(self.data))
+
+    def test_unwritable_state_directory_still_allows_supervision_and_advice(self):
+        p = self.paths
+        p.state.parent.mkdir(parents=True)
+        p.state.write_text("blocked")
+        with (
+            patch.object(cli, "read", return_value=self.data),
+            patch.object(health, "notify_changes", return_value=[]),
+        ):
+            report = cli.diagnose(p, 10, supervisor=True)
+            self.assertIn("storage", report["issues"])
+            self.assertEqual(report["last_supervision"], 10)
+            result = cli.hook(p, self.event, 11)
+            self.assertIn("systemMessage", result)
+            context = result["hookSpecificOutput"]["additionalContext"]
+            self.assertIn("choose-codex-model", context)
+            self.assertNotIn("advisor record", context)

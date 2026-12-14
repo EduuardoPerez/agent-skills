@@ -97,3 +97,19 @@ class TurnTests(unittest.TestCase):
         self.assertEqual(
             turns.classify("Diseñá la arquitectura del nuevo módulo"), "pending"
         )
+
+    def test_manual_fallback_is_separate_from_verified_catalog(self):
+        result = self.run_hook(data={})
+        context = result["hookSpecificOutput"]["additionalContext"]
+        self.assertIn("verify in the picker", context)
+        self.assertIn('"catalog":{}', context)
+        self.assertIn(SOL, context)
+        with storage.database(self.path) as db:
+            self.assertTrue(turns.record(db, turns.key(EVENT), SOL, "medium", 11))
+
+    def test_interruption_racing_slow_discovery_does_not_create_pending_work(self):
+        self.run_hook("Interrupt")
+        self.assertEqual(self.run_hook(), {})
+        self.assertEqual(self.run_hook("Stop"), {})
+        with storage.database(self.path) as db:
+            self.assertEqual(storage.stats(db, 20), {"interrupted": 1})

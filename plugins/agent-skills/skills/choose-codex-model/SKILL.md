@@ -68,7 +68,8 @@ plus any pacing or reserve warning. For example:
 
 Follow the current hook's recording instructions immediately, including for
 a keep decision. Use only its opaque turn key and listed model and effort
-identifiers. Never send task text to the recorder. If recording fails, use
+identifiers. During a catalog outage, use manual choices only after verifying
+the pair in the picker. Never send task text to the recorder. If recording fails, use
 the hook's final receipt when possible. Explain missing evidence briefly and
 continue without retrying inference. Never claim confirmation based on hook
 activation alone.

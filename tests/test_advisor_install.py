@@ -96,3 +96,17 @@ class InstallationTests(unittest.TestCase):
         self.assertIn("integrity", health.integrity(p))
         install.remove(p)
         self.assertTrue((p.runtime / "advisor/policy.py").exists())
+
+    def test_reinstall_respects_intervening_preferences(self):
+        self.install()
+        p = self.paths
+        p.config.write_text(
+            p.config.read_text().replace('"low"', '"high"').replace(SOL, "other")
+        )
+        self.install()
+        for stage in ("reinstalled", "removed"):
+            if stage == "removed":
+                install.remove(p)
+            config = tomllib.loads(p.config.read_text())
+            self.assertEqual(config["model"], "other")
+            self.assertEqual(config["model_reasoning_effort"], "high")

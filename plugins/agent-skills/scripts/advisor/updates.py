@@ -158,7 +158,7 @@ def check(path, signature, now, force=False):
         db.execute("BEGIN IMMEDIATE")
         decisions = storage.get(db, "decisions", {})
         pending = {
-            k: v
+            k: v | {"command": f"codex-model-advisor review {k} {v['sha256']} OUTCOME"}
             for k, v in changed.items()
             if decisions.get(k) != [v["sha256"], v["license"]]
         }
@@ -167,6 +167,7 @@ def check(path, signature, now, force=False):
             "failed": failed,
             "observed": observed,
             "pending": pending,
+            "outcomes": list(OUTCOMES),
             "open_prs": open_prs,
         }
         for key, item in observed.items():
