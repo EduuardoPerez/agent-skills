@@ -1,8 +1,8 @@
 # Agent Skills
 
 Portable skills for repository changes, coordination across repositories, and
-Kanban project work. The plugin is designed for independent use of each skill
-and contains no agent-specific adapters.
+Kanban project work, plus model selection. Each skill works independently.
+The optional local Codex adapter lives outside the skill directories.
 
 ## Requirements
 
@@ -20,6 +20,10 @@ installed 3.15.x patch version.
 - **`project-kanban-workflow`** manages GitHub Project work from task discovery
   through creation, prioritization, delivery, and cancellation. It links related
   cards and carries verified findings into the next task.
+- **`choose-codex-model`** recommends a model and effort for substantive
+  tasks using available capabilities, usage windows and the risk of rework.
+  See the [advisor guide](docs/model-advisor.md) for the optional CLI, hooks,
+  Cursor extension and independent macOS supervisor.
 
 The portable skills are in `plugins/agent-skills/skills/`. The plugin manifest
 and Codex marketplace catalog package them for installation.
@@ -55,6 +59,7 @@ repository:
 .agents/skills-config/agent-skills/repo-change-workflow.toml
 .agents/skills-config/agent-skills/multi-repo-coordination.toml
 .agents/skills-config/agent-skills/project-kanban-workflow.toml
+.agents/skills-config/agent-skills/choose-codex-model.toml
 ```
 
 Commit profiles that contain shared project context, such as a Project URL or
@@ -65,7 +70,7 @@ Keep private data and machine-specific paths out of committed profiles. Only
 save preferences that cannot be inferred from repository instructions,
 configuration, or conventions. If a profile is absent, the skill discovers
 repository conventions and asks only when a relevant decision cannot be
-inferred. Keep the three profiles separate.
+inferred. Keep the four profiles separate.
 
 Example profiles are in `examples/config/`. They illustrate the available
 preferences and are not user settings. The skill-specific
