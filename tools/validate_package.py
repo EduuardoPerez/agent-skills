@@ -17,6 +17,7 @@ from audit_profile import audit_profile  # noqa: E402
 
 
 EXPECTED_SKILLS = {
+    "choose-codex-model",
     "repo-change-workflow",
     "multi-repo-coordination",
     "project-kanban-workflow",

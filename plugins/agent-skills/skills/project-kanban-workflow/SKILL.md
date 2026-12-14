@@ -80,7 +80,7 @@ to In review when its deliverable is ready to assess.
 Use `repo-change-workflow` for implementation in one repository and
 `multi-repo-coordination` for several. At the start of a card, identify the
 deliverable, its acceptance criteria, and the evidence needed to verify each
-criterion at closure.
+criterion at closure. If available, use `choose-codex-model` for new substantive work.
 
 When work begins, identify the authenticated starter unless the user names
 someone else, and read current issue assignees. Keep the assignment if the

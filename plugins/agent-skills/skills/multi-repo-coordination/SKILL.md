@@ -7,7 +7,8 @@ license: MIT
 # Multi-repository coordination
 
 Use this skill when a request spans multiple repositories or requires changes
-to be coordinated across repository boundaries.
+to be coordinated across repository boundaries. If available, use
+`choose-codex-model` once for substantive work, considering shared contracts.
 
 ## Coordinate the work
 

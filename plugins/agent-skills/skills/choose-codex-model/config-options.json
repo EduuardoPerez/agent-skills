@@ -1,0 +1,8 @@
+{
+  "skill": "choose-codex-model",
+  "options": {
+    "reserve_percent": {"type": "integer", "minimum": 0, "maximum": 100, "description": "Conserve usage at or below this remaining percentage in either window."},
+    "execution_effort": {"type": "string", "choices": ["low", "medium"], "description": "Initial effort for routine execution."},
+    "plan_effort": {"type": "string", "choices": ["low", "medium"], "description": "Initial effort for routine planning."}
+  }
+}
