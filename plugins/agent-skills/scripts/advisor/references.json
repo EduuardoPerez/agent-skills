@@ -48,10 +48,11 @@
     "url": "https://codexskills.dev/skills/codex/codex-model-selection/",
     "checked": "2026-12-14",
     "updated": "2026-10-28",
-    "revision": "ec0bb0154f8b3256470b134673e99848dc0829526a077b2b2944d9a5cfe5aa28",
-    "sha256": "ec0bb0154f8b3256470b134673e99848dc0829526a077b2b2944d9a5cfe5aa28",
+    "revision": "9b2dbb7f88db24e1d866e59c2b24fddf89ec22549f7a465509bf7aff416b6a79",
+    "sha256": "9b2dbb7f88db24e1d866e59c2b24fddf89ec22549f7a465509bf7aff416b6a79",
     "license": "MIT",
-    "decision": "Check actual effort support. Prefer behavioral tests over live benchmarks. Public listing only."
+    "decision": "Check actual effort support. Prefer behavioral tests over live benchmarks. Public listing only.",
+    "page_sha256": "ec0bb0154f8b3256470b134673e99848dc0829526a077b2b2944d9a5cfe5aa28"
   },
   "models": {
     "id": "models",

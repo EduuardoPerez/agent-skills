@@ -1,0 +1,10 @@
+"""Run directly from the plugin, or via the installed isolated launcher."""
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from advisor.cli import main  # noqa: E402
+
+if __name__ == "__main__":
+    raise SystemExit(main())

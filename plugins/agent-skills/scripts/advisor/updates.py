@@ -1,6 +1,7 @@
 """Metadata review only. Never load downloaded code or modify a repository."""
 
 import hashlib
+import html
 import json
 import re
 from concurrent.futures import ThreadPoolExecutor
@@ -93,10 +94,21 @@ def poll(ref, previous):
             raise ValueError("Invalid license")
         item["license"] = license_id
         raw, _ = fetch(f"https://raw.githubusercontent.com/{repo}/{rev}/SKILL.md")
+    if ref["id"] == "selection":
+        page = raw.decode()
+        section = re.search(
+            r'<section [^>]*id="skill-md"[^>]*>(.*?)</section>', page, re.S
+        )
+        stamp = re.search(r'<time datetime="([0-9-]+)"', page)
+        if not section or not stamp:
+            raise ValueError("Missing skill section or update date")
+        item["updated"] = date.fromisoformat(stamp[1]).isoformat()
+        text = html.unescape(re.sub(r"<[^>]*>", " ", section[1]))
+        raw = " ".join(text.split()).encode()
     item["sha256"] = hashlib.sha256(raw).hexdigest()
     if not repo:
         item["revision"] = item["sha256"]
-        if item["sha256"] != previous["sha256"]:
+        if ref["id"] != "selection" and item["sha256"] != previous["sha256"]:
             item["updated"] = headers.get("Last-Modified")
     return item
 

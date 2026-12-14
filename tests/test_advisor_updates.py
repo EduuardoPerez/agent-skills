@@ -90,3 +90,14 @@ class UpdateTests(unittest.TestCase):
 
         with patch.object(updates, "fetch", fetch):
             self.assertEqual(updates.poll(ref, ref)["sha256"], ref["sha256"])
+
+    def test_dynamic_listing_ignores_decoration_but_tracks_skill_text(self):
+        ref = updates.sources()["selection"]
+
+        def checked(text):
+            with patch.object(updates, "fetch", return_value=(text.encode(), {})):
+                return updates.poll(ref, ref)["sha256"]
+
+        page = '<time datetime="2026-10-28">Oct</time><section id="skill-md">policy</section>'
+        self.assertEqual(checked(page), checked("banner" + page))
+        self.assertNotEqual(checked(page), checked(page.replace("policy", "change")))
