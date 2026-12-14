@@ -1,0 +1,76 @@
+{
+  "router": {
+    "id": "router",
+    "repo": "robertiuoras/Codex-skill-model-reasoning-router",
+    "url": "https://github.com/robertiuoras/Codex-skill-model-reasoning-router/blob/a8ba2c17e758b22a215a500f4639451f9bd4a86d/SKILL.md",
+    "checked": "2026-12-14",
+    "updated": "2026-07-21",
+    "revision": "a8ba2c17e758b22a215a500f4639451f9bd4a86d",
+    "sha256": "6baf5bebe99ca29bdc6f80f9118391c2c6408bbb50cefcd38f4d616acc7c513f",
+    "license": "MIT",
+    "decision": "Keep the active session and expose switch controls. No automatic delegation."
+  },
+  "effort": {
+    "id": "effort",
+    "repo": "wangchengxmu/model-effort-selector",
+    "url": "https://github.com/wangchengxmu/model-effort-selector/blob/a11e9347873bb6e1f708019e8f7909eccd112c14/SKILL.md",
+    "checked": "2026-12-14",
+    "updated": "2026-09-06",
+    "revision": "a11e9347873bb6e1f708019e8f7909eccd112c14",
+    "sha256": "18dbf2399dcb276c01d630966bc1faa16397a6900eb868e2d7d413eb49146d33",
+    "license": "MIT",
+    "decision": "Evaluate effort separately and account for retries. Avoid a second inference."
+  },
+  "usage": {
+    "id": "usage",
+    "repo": "noskinodesign/codex-usage-panel-skill",
+    "url": "https://github.com/noskinodesign/codex-usage-panel-skill/blob/04250d89c036b7a92095fc5886e36b53b4835ff2/SKILL.md",
+    "checked": "2026-12-14",
+    "updated": "2026-09-18",
+    "revision": "04250d89c036b7a92095fc5886e36b53b4835ff2",
+    "sha256": "a19850efa169df2f5453300eaff8c7b8a640a3e4ea4ea5a4a670f4e21b8e07bc",
+    "license": "MIT",
+    "decision": "Show remaining windows. Avoid a dashboard, transcript scans and continuous polling."
+  },
+  "routing": {
+    "id": "routing",
+    "repo": "peterjohannmedina/codex-model-routing",
+    "url": "https://github.com/peterjohannmedina/codex-model-routing/blob/f798687e68b336ca3c62d29fe8641f5d19bddd3f/SKILL.md",
+    "checked": "2026-12-14",
+    "updated": "2026-12-14",
+    "revision": "f798687e68b336ca3c62d29fe8641f5d19bddd3f",
+    "sha256": "b2343f9e7eb4f28cdbc3262ca713a6a08388a069df851d33bbbe7a73f10cb927",
+    "license": "NOASSERTION",
+    "decision": "Separate advice from execution evidence. Keep the configured reserve and avoid external inference."
+  },
+  "selection": {
+    "id": "selection",
+    "url": "https://codexskills.dev/skills/codex/codex-model-selection/",
+    "checked": "2026-12-14",
+    "updated": "2026-10-28",
+    "revision": "ec0bb0154f8b3256470b134673e99848dc0829526a077b2b2944d9a5cfe5aa28",
+    "sha256": "ec0bb0154f8b3256470b134673e99848dc0829526a077b2b2944d9a5cfe5aa28",
+    "license": "MIT",
+    "decision": "Check actual effort support. Prefer behavioral tests over live benchmarks. Public listing only."
+  },
+  "models": {
+    "id": "models",
+    "url": "https://learn.chatgpt.com/docs/models.md",
+    "checked": "2026-12-14",
+    "updated": null,
+    "revision": "1b132871cdadb9c27b378b41e4d9c3725db467d96c281d9f5da5d59d610be4f7",
+    "sha256": "1b132871cdadb9c27b378b41e4d9c3725db467d96c281d9f5da5d59d610be4f7",
+    "license": "OpenAI terms",
+    "decision": "Use the official task fit guidance subject to local availability and surface controls."
+  },
+  "pricing": {
+    "id": "pricing",
+    "url": "https://learn.chatgpt.com/docs/pricing.md",
+    "checked": "2026-12-14",
+    "updated": null,
+    "revision": "1ed4caa2f76d9563b1d4b8f42f01bb621cbddbacfa4b44b69653100224d823f3",
+    "sha256": "1ed4caa2f76d9563b1d4b8f42f01bb621cbddbacfa4b44b69653100224d823f3",
+    "license": "OpenAI terms",
+    "decision": "Use account windows and Standard speed. Do not infer included usage from API prices."
+  }
+}
