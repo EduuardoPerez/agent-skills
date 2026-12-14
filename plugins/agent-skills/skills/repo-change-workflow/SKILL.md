@@ -8,7 +8,8 @@ license: MIT
 
 Use this skill when a repository change spans multiple stages. Skip it for
 questions, reviews alone, and isolated routine edits unless the user asks for
-the workflow.
+the workflow. For substantive work, use `choose-codex-model` if available
+and reuse any decision already made for this turn.
 
 ## Select the stages
 

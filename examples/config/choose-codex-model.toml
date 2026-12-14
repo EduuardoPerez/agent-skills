@@ -1,0 +1,3 @@
+reserve_percent = 20
+execution_effort = "low"
+plan_effort = "medium"
